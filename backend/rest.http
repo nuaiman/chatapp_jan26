@@ -1,0 +1,169 @@
+### Health Check
+GET http://192.168.0.103:8082/api/health-check-http
+Accept: application/json
+
+
+### Register User (Email)
+POST http://192.168.0.103:8082/api/auth/register-email
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "John",
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+
+### Login User (Email)
+POST http://192.168.0.103:8082/api/auth/login-email
+Content-Type: application/json
+Accept: application/json
+X-Platform: web
+
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+
+### Logout
+POST http://192.168.0.103:8082/api/auth/logout
+Accept: application/json
+Authorization: Bearer <ACCESS_TOKEN>
+X-Platform: web
+
+
+### Refresh Session
+POST http://192.168.0.103:8082/api/auth/refresh-session
+Content-Type: application/json
+Accept: application/json
+X-Platform: web
+
+{
+  "refresh_token": "<REFRESH_TOKEN>"
+}
+
+
+### Get Current User
+POST http://192.168.0.103:8082/api/auth/current-user
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer <ACCESS_TOKEN>
+X-Platform: web
+
+{
+  "refresh_token": "<REFRESH_TOKEN>"
+}
+
+
+### Get User by ID
+GET http://192.168.0.103:8082/api/users/123
+Accept: application/json
+Authorization: Bearer <ACCESS_TOKEN>
+X-Platform: web
+
+
+### Get All Conversations for Current User
+GET http://192.168.0.103:8082/api/conversations
+Accept: application/json
+Authorization: Bearer <ACCESS_TOKEN>
+X-Platform: web
+
+
+### Create a Private Conversation
+POST http://192.168.0.103:8082/api/conversations/privates/create
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer <ACCESS_TOKEN>
+X-Platform: web
+
+{
+  "receiver_id": 456
+}
+
+
+### Get a Private Conversation by ID
+GET http://192.168.0.103:8082/api/conversations/privates/123
+Accept: application/json
+Authorization: Bearer <ACCESS_TOKEN>
+X-Platform: web
+
+
+### Get Private Conversation Messages (Paginated)
+GET http://192.168.0.103:8082/api/conversations/privates/123/messages?page=1&limit=20
+Accept: application/json
+Authorization: Bearer <ACCESS_TOKEN>
+X-Platform: web
+
+
+### Upload File to Private Chat
+POST http://192.168.0.103:8082/api/files/123
+Authorization: Bearer <ACCESS_TOKEN>
+X-Platform: web
+Content-Type: multipart/form-data
+
+
+### Get Uploaded File
+GET http://192.168.0.103:8082/api/files/chats/123/456/test.png
+Authorization: Bearer <ACCESS_TOKEN>
+X-Platform: web
+
+
+### ---------------- WS Health Check ----------------
+# Connect to WebSocket health check
+GET ws://192.168.0.103:8082/api/health-check-ws
+
+
+### Connect to WebSocket
+GET ws://192.168.0.103:8082/api/ws
+Authorization: Bearer <ACCESS_TOKEN>
+X-Platform: web
+
+### ---------------- SEND MESSAGE ----------------
+# Send a text message in a private chat
+WS SEND
+{
+  "event_type": "message",
+  "payload": {
+    "private_id": 123,
+    "receiver_id": 456,
+    "message_type": "text",
+    "content": "Hello from REST WS!"
+  }
+}
+
+
+### ---------------- MARK DELIVERED ----------------
+# Mark a message as delivered
+WS SEND
+{
+  "event_type": "delivered",
+  "payload": {
+    "message_id": 789
+  }
+}
+
+
+### ---------------- MARK READ ----------------
+# Mark a message as read
+WS SEND
+{
+  "event_type": "read",
+  "payload": {
+    "message_id": 789
+  }
+}
+
+
+### ---------------- TYPING INDICATOR ----------------
+# Notify typing status
+WS SEND
+{
+  "event_type": "typing",
+  "payload": {
+    "private_id": 123,
+    "receiver_id": 456,
+    "is_typing": true
+  }
+}
